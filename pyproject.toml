@@ -1,0 +1,17 @@
+[project]
+name = "analisis-clima-csv"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Mario Velasco", email = "105537753+mariovelascodev@users.noreply.github.com" }
+]
+requires-python = ">=3.12.10"
+dependencies = []
+
+[project.scripts]
+analisis-clima-csv = "analisis_clima_csv:main"
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"
