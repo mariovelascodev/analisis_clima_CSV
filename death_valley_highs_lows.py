@@ -13,11 +13,15 @@ header_row = next(reader)
 dates, highs, lows = [], [], []
 for row in reader:
     current_date = datetime.strptime(row[2], "%Y-%m-%d")
-    high = int(row[3])
-    low = int(row[4])
-    dates.append(current_date)
-    highs.append(high)
-    lows.append(low)
+    try:
+        high = int(row[3])
+        low = int(row[4])
+    except ValueError:
+        print(f"Faltan datos para {current_date}")
+    else:
+        dates.append(current_date)
+        highs.append(high)
+        lows.append(low)
 
 # Traza las temperaturas máximas
 plt.style.use("seaborn-v0_8")
@@ -27,7 +31,9 @@ ax.plot(dates, lows, color="blue", alpha=0.5)
 ax.fill_between(dates, highs, lows, facecolor="blue", alpha=0.1)
 
 # Dar formato al trazado
-ax.set_title("Temperaturas Máximas y Mínimas Diarias, 2021", fontsize=24)
+ax.set_title(
+    "Temperaturas Máximas y Mínimas Diarias, 2021\n Valle de la Muerte, CA", fontsize=20
+)
 ax.set_xlabel("", fontsize=16)
 fig.autofmt_xdate()
 ax.set_ylabel("Temperatura (F)", fontsize=16)
